@@ -1,0 +1,214 @@
+[gd_scene format=3 uid="uid://cttqfdxyu705e"]
+
+[ext_resource type="Texture2D" uid="uid://dibvisqngvhpu" path="res://assets/circle.png" id="1_kugra"]
+[ext_resource type="Script" uid="uid://bg1m8yxsx2n3o" path="res://scripts/inputs.gd" id="1_vvbkd"]
+[ext_resource type="Texture2D" uid="uid://c6df6th8tiggv" path="res://assets/LT_idle.png" id="2_aqlah"]
+[ext_resource type="Texture2D" uid="uid://dk607evaoxfgw" path="res://assets/RT_idle.png" id="4_s2iqq"]
+[ext_resource type="Texture2D" uid="uid://d18eel7ooan34" path="res://assets/LT_pressed.png" id="4_udfsn"]
+[ext_resource type="Texture2D" uid="uid://cmo2s2246tjw1" path="res://assets/RT_pressed.png" id="7_4uyc6"]
+[ext_resource type="Texture2D" uid="uid://dctsvt6c8424g" path="res://assets/Down.png" id="10_hipwk"]
+[ext_resource type="Texture2D" uid="uid://dduynofcmeyhv" path="res://assets/Right.png" id="11_udfsn"]
+[ext_resource type="Texture2D" uid="uid://iso7rf3leet6" path="res://assets/Dpad_bg.png" id="11_v0ju1"]
+[ext_resource type="Texture2D" uid="uid://cxjxb5wfvpo2n" path="res://assets/Up.png" id="12_4uyc6"]
+[ext_resource type="Script" uid="uid://brd8ntppr2y7w" path="res://scripts/client_udp.gd" id="12_s2iqq"]
+[ext_resource type="Texture2D" uid="uid://c6ha1u0g6p2w5" path="res://assets/Left.png" id="13_2wch7"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_f3gki"]
+load_path = "res://.godot/imported/LB_dark.png-0d52a71e90676f33646b37b089637fb8.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0b2k2"]
+load_path = "res://.godot/imported/RB_dark.png-1ac473be1edf5df5385b0aa6cc61bec6.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_s2iqq"]
+load_path = "res://.godot/imported/L_dark.png-ca152ee40e707bdf13a2eaa6cc385e3f.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_v0ju1"]
+load_path = "res://.godot/imported/R_dark.png-d71b80534f0800c42443e3230a8c8923.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vvbkd"]
+load_path = "res://.godot/imported/A_dark_color.png-9e6fc59e804695d32996cb89382ef9c2.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vhq80"]
+load_path = "res://.godot/imported/B_dark_color.png-87443d44ce12a69b0de038070fe2fc5c.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ghd6q"]
+load_path = "res://.godot/imported/Y_dark_color.png-3dcc6f6b11571343deeec679e5fea9f1.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jdiqv"]
+load_path = "res://.godot/imported/X_dark_color.png-a471ebd548450ee066408d52f14a33b9.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_hipwk"]
+load_path = "res://.godot/imported/View_dark.png-014ffcf42f9b37bd963c3c2d641e022a.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_udfsn"]
+load_path = "res://.godot/imported/Menu_dark.png-8051b3fef5fdde07b9e7da5ad9b65046.ctex"
+
+[node name="JoystickHUD" type="Node2D" unique_id=648261963]
+scale = Vector2(2.1264882, 2.1264882)
+script = ExtResource("1_vvbkd")
+axisSBRange = 42.0
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1829587324]
+z_index = 10
+position = Vector2(2.670288e-05, 1.311302e-05)
+scale = Vector2(1e-05, 1e-05)
+zoom = Vector2(0.75, 0.75)
+
+[node name="Shoulders" type="Node2D" parent="." unique_id=1921849038]
+z_index = 1
+position = Vector2(0, -200)
+
+[node name="Left" type="Node2D" parent="Shoulders" unique_id=912839197]
+position = Vector2(-440, 30)
+
+[node name="LB" type="Sprite2D" parent="Shoulders/Left" unique_id=1722702877]
+modulate = Color(0.8862745, 0.8862745, 0.8862745, 1)
+self_modulate = Color(1.353256, 1.353256, 1.353256, 1)
+position = Vector2(0, -69)
+scale = Vector2(0.41, 0.41)
+texture = SubResource("CompressedTexture2D_f3gki")
+
+[node name="LT" type="Sprite2D" parent="Shoulders/Left" unique_id=221412749]
+modulate = Color(0.8862745, 0.8862745, 0.8862745, 1)
+self_modulate = Color(1.353256, 1.353256, 1.353256, 1)
+position = Vector2(-0.17110892, 8)
+scale = Vector2(0.41, 0.41)
+texture = ExtResource("2_aqlah")
+
+[node name="LTHover" type="Sprite2D" parent="Shoulders/Left" unique_id=593888649]
+modulate = Color(0.8862745, 0.8862745, 0.8862745, 1)
+self_modulate = Color(1.353256, 1.353256, 1.353256, 1)
+position = Vector2(-0.17110892, 8)
+scale = Vector2(0.41, 0.41)
+texture = ExtResource("4_udfsn")
+
+[node name="Right" type="Node2D" parent="Shoulders" unique_id=1054775345]
+position = Vector2(440, 30)
+
+[node name="RB" type="Sprite2D" parent="Shoulders/Right" unique_id=5032163]
+position = Vector2(0, -68)
+scale = Vector2(0.41, 0.41)
+texture = SubResource("CompressedTexture2D_0b2k2")
+
+[node name="RT" type="Sprite2D" parent="Shoulders/Right" unique_id=1402692457]
+position = Vector2(-0.17110892, 8)
+scale = Vector2(0.41, 0.41)
+texture = ExtResource("4_s2iqq")
+
+[node name="RTHover" type="Sprite2D" parent="Shoulders/Right" unique_id=615136193]
+modulate = Color(0.8862745, 0.8862745, 0.8862745, 1)
+self_modulate = Color(1.353256, 1.353256, 1.353256, 1)
+position = Vector2(-0.17110892, 8)
+scale = Vector2(0.41, 0.41)
+texture = ExtResource("7_4uyc6")
+
+[node name="LSB" type="Node2D" parent="." unique_id=1565950618]
+z_index = 1
+position = Vector2(-320, 0.67)
+scale = Vector2(1.8, 1.8)
+
+[node name="Border" type="Sprite2D" parent="LSB" unique_id=944702691]
+modulate = Color(0.60960835, 0.60960835, 0.60960835, 0.38039216)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("1_kugra")
+
+[node name="Pointer" type="Sprite2D" parent="LSB" unique_id=1387501817]
+modulate = Color(0.6356338, 0.6356338, 0.6356338, 1)
+self_modulate = Color(1.353256, 1.353256, 1.353256, 1)
+scale = Vector2(0.34999993, 0.34999993)
+texture = SubResource("CompressedTexture2D_s2iqq")
+
+[node name="RSB" type="Node2D" parent="." unique_id=989043261]
+z_index = 1
+position = Vector2(160, 200)
+scale = Vector2(1.8, 1.8)
+
+[node name="Border" type="Sprite2D" parent="RSB" unique_id=1741088984]
+modulate = Color(0.60960835, 0.60960835, 0.60960835, 0.38039216)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("1_kugra")
+
+[node name="Pointer" type="Sprite2D" parent="RSB" unique_id=336570906]
+modulate = Color(0.6356338, 0.6356338, 0.6356338, 1)
+self_modulate = Color(1.353256, 1.353256, 1.353256, 1)
+position = Vector2(0, 6.1035156e-05)
+scale = Vector2(0.34999993, 0.34999993)
+texture = SubResource("CompressedTexture2D_v0ju1")
+
+[node name="Action" type="Node2D" parent="." unique_id=1418703876]
+z_index = 1
+position = Vector2(320, -3.33)
+
+[node name="A" type="Sprite2D" parent="Action" unique_id=57782862]
+position = Vector2(-1, 64.00003)
+scale = Vector2(0.5199976, 0.5199976)
+texture = SubResource("CompressedTexture2D_vvbkd")
+
+[node name="B" type="Sprite2D" parent="Action" unique_id=1279151178]
+position = Vector2(64, -1)
+scale = Vector2(0.5199976, 0.5199976)
+texture = SubResource("CompressedTexture2D_vhq80")
+
+[node name="Y" type="Sprite2D" parent="Action" unique_id=564558880]
+position = Vector2(0, -65)
+scale = Vector2(0.5199976, 0.5199976)
+texture = SubResource("CompressedTexture2D_ghd6q")
+
+[node name="X" type="Sprite2D" parent="Action" unique_id=1312108103]
+position = Vector2(-64, -2)
+scale = Vector2(0.5199976, 0.5199976)
+texture = SubResource("CompressedTexture2D_jdiqv")
+
+[node name="Special" type="Node2D" parent="." unique_id=849207153]
+z_index = 1
+position = Vector2(0, -120)
+
+[node name="View" type="Sprite2D" parent="Special" unique_id=1109751729]
+position = Vector2(-39.999996, 0)
+scale = Vector2(0.3515625, 0.3515625)
+texture = SubResource("CompressedTexture2D_hipwk")
+
+[node name="Menu" type="Sprite2D" parent="Special" unique_id=1740327540]
+position = Vector2(39.999996, 0)
+scale = Vector2(0.3515625, 0.3515625)
+texture = SubResource("CompressedTexture2D_udfsn")
+
+[node name="Dpad" type="Node2D" parent="." unique_id=485603319]
+position = Vector2(-160, 200)
+
+[node name="DPadBG" type="Sprite2D" parent="Dpad" unique_id=691380431]
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("11_v0ju1")
+
+[node name="Down" type="Sprite2D" parent="Dpad" unique_id=758199376]
+self_modulate = Color(1.353256, 1.353256, 1.353256, 1)
+z_index = 1
+position = Vector2(0, 57.599976)
+scale = Vector2(0.3852, 0.369)
+texture = ExtResource("10_hipwk")
+
+[node name="Right" type="Sprite2D" parent="Dpad" unique_id=1282704256]
+self_modulate = Color(1.353256, 1.353256, 1.353256, 1)
+z_index = 1
+position = Vector2(57.59999, 0)
+scale = Vector2(0.3852, 0.369)
+texture = ExtResource("11_udfsn")
+
+[node name="Up" type="Sprite2D" parent="Dpad" unique_id=1811370072]
+self_modulate = Color(1.353256, 1.353256, 1.353256, 1)
+z_index = 1
+position = Vector2(0, -57.600006)
+scale = Vector2(0.3852, 0.369)
+texture = ExtResource("12_4uyc6")
+
+[node name="Left" type="Sprite2D" parent="Dpad" unique_id=861913168]
+self_modulate = Color(1.353256, 1.353256, 1.353256, 1)
+z_index = 1
+position = Vector2(-57.600006, 0)
+scale = Vector2(0.3852, 0.369)
+texture = ExtResource("13_2wch7")
+
+[node name="Client" type="Node" parent="." unique_id=762497290]
+script = ExtResource("12_s2iqq")
+
+[connection signal="sendInput" from="." to="Client" method="_on_joystick_hud_send_input"]
