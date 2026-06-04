@@ -1,6 +1,6 @@
 extends Node2D
 
-signal sendInput(event)
+signal sendInput(event: String)
 
 @export var axisSBRange: float = 10
 
@@ -35,6 +35,99 @@ func _process(delta: float) -> void:
 	pressDPad(JOY_BUTTON_DPAD_RIGHT, $Dpad/Right)
 	pressDPad(JOY_BUTTON_DPAD_UP, $Dpad/Up)
 	pressDPad(JOY_BUTTON_DPAD_LEFT, $Dpad/Left)
+	
+	# A
+	if Input.is_joy_button_pressed(0, JOY_BUTTON_A):
+		sendInput.emit("BTN:304:1")
+	else:
+		sendInput.emit("BTN:304:0")
+	# B
+	if Input.is_joy_button_pressed(0, JOY_BUTTON_B):
+		sendInput.emit("BTN:305:1")
+	else:
+		sendInput.emit("BTN:305:0")
+	# X
+	if Input.is_joy_button_pressed(0, JOY_BUTTON_X):
+		sendInput.emit("BTN:307:1")
+	else:
+		sendInput.emit("BTN:307:0")
+	# Y
+	if Input.is_joy_button_pressed(0, JOY_BUTTON_Y):
+		sendInput.emit("BTN:308:1")
+	else:
+		sendInput.emit("BTN:308:0")
+	
+	# START
+	if Input.is_joy_button_pressed(0, JOY_BUTTON_START):
+		sendInput.emit("BTN:315:1")
+	else:
+		sendInput.emit("BTN:315:0")
+	# BACK
+	if Input.is_joy_button_pressed(0, JOY_BUTTON_BACK):
+		sendInput.emit("BTN:314:1")
+	else:
+		sendInput.emit("BTN:314:0")
+	
+	# L/L3
+	if Input.is_joy_button_pressed(0, JOY_BUTTON_LEFT_STICK):
+		sendInput.emit("BTN:317:1")
+	else:
+		sendInput.emit("BTN:317:0")
+	# R/R3
+	if Input.is_joy_button_pressed(0, JOY_BUTTON_RIGHT_STICK):
+		sendInput.emit("BTN:318:1")
+	else:
+		sendInput.emit("BTN:318:0")
+	
+	# LB/L1
+	if Input.is_joy_button_pressed(0, JOY_BUTTON_LEFT_SHOULDER):
+		sendInput.emit("BTN:310:1")
+	else:
+		sendInput.emit("BTN:310:0")
+	# RB/R1
+	if Input.is_joy_button_pressed(0, JOY_BUTTON_RIGHT_SHOULDER):
+		sendInput.emit("BTN:311:1")
+	else:
+		sendInput.emit("BTN:311:0")
+	
+	# DPAD UP
+	if Input.is_joy_button_pressed(0, JOY_BUTTON_DPAD_UP):
+		sendInput.emit("AXIS:17:-1")
+	# DPAD DOWN
+	elif Input.is_joy_button_pressed(0, JOY_BUTTON_DPAD_DOWN):
+		sendInput.emit("AXIS:17:1")
+	else:
+		sendInput.emit("AXIS:17:0")
+	# DPAD LEFT
+	if Input.is_joy_button_pressed(0, JOY_BUTTON_DPAD_LEFT):
+		sendInput.emit("AXIS:16:-1")
+	# DPAD RIGHT
+	elif Input.is_joy_button_pressed(0, JOY_BUTTON_DPAD_RIGHT):
+		sendInput.emit("AXIS:16:1")
+	else:
+		sendInput.emit("AXIS:16:0")
+	
+	# LT/L2
+	var lt = Input.get_joy_axis(0, JOY_AXIS_TRIGGER_LEFT);
+	sendInput.emit("AXIS:2:%s" % str(lt * 1023))
+	# RT/R2
+	var rt = Input.get_joy_axis(0, JOY_AXIS_TRIGGER_RIGHT)
+	sendInput.emit("AXIS:5:%s" % str(rt * 1023))
+
+	# ANALOG LEFT HORIZONTAL
+	var xl = Input.get_joy_axis(0, JOY_AXIS_LEFT_X)
+	sendInput.emit("AXIS:0:%s" % str(xl * 32767))
+	# ANALOG LEFT VERTICAL
+	var yl = Input.get_joy_axis(0, JOY_AXIS_LEFT_Y)
+	sendInput.emit("AXIS:1:%s" % str(yl * 32767))
+	
+	# ANALOG RIGHT VERTICAL
+	var xr = Input.get_joy_axis(0, JOY_AXIS_RIGHT_X)
+	sendInput.emit("AXIS:3:%s" % str(xr * 32767))
+	# ANALOG RIGHT HORIZONTAL
+	var yr = Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y)
+	sendInput.emit("AXIS:4:%s" % str(yr * 32767))
+	
 	pass
 
 func pressButton(button: int, asset: String, object: Sprite2D) -> void:
@@ -64,5 +157,5 @@ func pressDPad(button: int, sprite: Sprite2D) -> void:
 	sprite.visible = pressed
 
 
-func _input(event):
-	sendInput.emit(event)
+#func _input(event):
+	#sendInput.emit(event)

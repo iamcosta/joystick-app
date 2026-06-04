@@ -17,8 +17,7 @@ func send_packet(message: String) -> void:
 	# Convert string to byte payload and dispatch
 	var packet: PackedByteArray = message.to_utf8_buffer()
 	socket.put_packet(packet)
-	print("Sent UDP Packet: ", message)
 
 
-func _on_joystick_hud_send_input(event: Variant) -> void:
-	send_packet(event.as_text())
+func _on_joystick_hud_send_input(event: String) -> void:
+	send_packet(event)
