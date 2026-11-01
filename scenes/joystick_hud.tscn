@@ -12,36 +12,170 @@
 [ext_resource type="Texture2D" uid="uid://cxjxb5wfvpo2n" path="res://assets/Up.png" id="12_4uyc6"]
 [ext_resource type="Script" uid="uid://brd8ntppr2y7w" path="res://scripts/client_udp.gd" id="12_s2iqq"]
 [ext_resource type="Texture2D" uid="uid://c6ha1u0g6p2w5" path="res://assets/Left.png" id="13_2wch7"]
+[ext_resource type="Script" uid="uid://dconnecthudscr" path="res://scripts/connect_hud.gd" id="14_cnhud"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_f3gki"]
-load_path = "res://.godot/imported/LB_dark.png-0d52a71e90676f33646b37b089637fb8.ctex"
-
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0b2k2"]
-load_path = "res://.godot/imported/RB_dark.png-1ac473be1edf5df5385b0aa6cc61bec6.ctex"
-
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_s2iqq"]
-load_path = "res://.godot/imported/L_dark.png-ca152ee40e707bdf13a2eaa6cc385e3f.ctex"
-
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_v0ju1"]
-load_path = "res://.godot/imported/R_dark.png-d71b80534f0800c42443e3230a8c8923.ctex"
-
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vvbkd"]
-load_path = "res://.godot/imported/A_dark_color.png-9e6fc59e804695d32996cb89382ef9c2.ctex"
-
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vhq80"]
-load_path = "res://.godot/imported/B_dark_color.png-87443d44ce12a69b0de038070fe2fc5c.ctex"
-
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ghd6q"]
-load_path = "res://.godot/imported/Y_dark_color.png-3dcc6f6b11571343deeec679e5fea9f1.ctex"
-
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jdiqv"]
-load_path = "res://.godot/imported/X_dark_color.png-a471ebd548450ee066408d52f14a33b9.ctex"
-
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_hipwk"]
-load_path = "res://.godot/imported/View_dark.png-014ffcf42f9b37bd963c3c2d641e022a.ctex"
-
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_udfsn"]
-load_path = "res://.godot/imported/Menu_dark.png-8051b3fef5fdde07b9e7da5ad9b65046.ctex"
+
+; ══════════════════════════════════════════════════════════════════════════════
+;  ConnectHUD theme resources
+; ══════════════════════════════════════════════════════════════════════════════
+
+; Main glass panel — deep navy with strong blur-style border glow
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.055, 0.07, 0.105, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 0.6, 1.0, 0.55)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+shadow_color = Color(0.1, 0.3, 1.0, 0.22)
+shadow_size = 24
+shadow_offset = Vector2(0, 6)
+content_margin_left = 36
+content_margin_right = 36
+content_margin_top = 32
+content_margin_bottom = 32
+
+; Accent header strip inside panel (top separator / title bar feel)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
+bg_color = Color(0.12, 0.22, 0.48, 0.55)
+border_width_bottom = 1
+border_color = Color(0.35, 0.6, 1.0, 0.4)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+content_margin_left = 36
+content_margin_right = 36
+content_margin_top = 18
+content_margin_bottom = 18
+
+; Input field — dark tinted well, subtle cyan-blue border
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_field"]
+bg_color = Color(0.08, 0.11, 0.17, 1.0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.22, 0.42, 0.82, 0.55)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 20
+content_margin_right = 20
+content_margin_top = 14
+content_margin_bottom = 14
+
+; Input field focused — bright cyan glow
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_field_focus"]
+bg_color = Color(0.09, 0.14, 0.22, 1.0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25, 0.75, 1.0, 1.0)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 20
+content_margin_right = 20
+content_margin_top = 14
+content_margin_bottom = 14
+shadow_color = Color(0.2, 0.7, 1.0, 0.3)
+shadow_size = 8
+
+; Connect button — vivid electric blue, fully rounded pill
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_connect"]
+bg_color = Color(0.12, 0.42, 0.98, 1.0)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+content_margin_left = 32
+content_margin_right = 32
+content_margin_top = 16
+content_margin_bottom = 16
+shadow_color = Color(0.1, 0.35, 0.9, 0.45)
+shadow_size = 14
+shadow_offset = Vector2(0, 4)
+
+; Connect button hovered — lighter, bigger glow
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_connect_hover"]
+bg_color = Color(0.2, 0.55, 1.0, 1.0)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+content_margin_left = 32
+content_margin_right = 32
+content_margin_top = 16
+content_margin_bottom = 16
+shadow_color = Color(0.15, 0.5, 1.0, 0.6)
+shadow_size = 20
+shadow_offset = Vector2(0, 4)
+
+; Connect button pressed — sunken, darker
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_connect_pressed"]
+bg_color = Color(0.08, 0.28, 0.75, 1.0)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+content_margin_left = 32
+content_margin_right = 32
+content_margin_top = 18
+content_margin_bottom = 14
+shadow_color = Color(0.05, 0.2, 0.6, 0.3)
+shadow_size = 6
+
+; Gear/close toggle — translucent floating pill
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_toggle"]
+bg_color = Color(0.08, 0.11, 0.18, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.55, 1.0, 0.45)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0.1, 0.3, 0.8, 0.3)
+shadow_size = 10
+
+; Host status pill — top of screen, always visible
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_host_pill"]
+bg_color = Color(0.06, 0.09, 0.15, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.25, 0.5, 0.9, 0.5)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+content_margin_left = 24
+content_margin_right = 24
+content_margin_top = 8
+content_margin_bottom = 8
+shadow_color = Color(0.1, 0.3, 0.8, 0.2)
+shadow_size = 8
+
+; ── Fonts / sizes are handled by theme overrides on each node ─────────────────
 
 [node name="JoystickHUD" type="Node2D" unique_id=648261963]
 scale = Vector2(2.1264882, 2.1264882)
@@ -208,7 +342,160 @@ position = Vector2(-57.600006, 0)
 scale = Vector2(0.3852, 0.369)
 texture = ExtResource("13_2wch7")
 
+; ── Network client ────────────────────────────────────────────────────────────
+
 [node name="Client" type="Node" parent="." unique_id=762497290]
 script = ExtResource("12_s2iqq")
+
+; ── Connect / Disconnect HUD (CanvasLayer — always on top) ───────────────────
+
+[node name="ConnectHUD" type="CanvasLayer" parent="." unique_id=301948201]
+layer = 10
+script = ExtResource("14_cnhud")
+
+; Full-screen semi-transparent backdrop — only visible when panel is open
+[node name="Overlay" type="ColorRect" parent="ConnectHUD" unique_id=401948201]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.04, 0.10, 0.72)
+mouse_filter = 0
+
+; Centred panel container  (1.5× original 460×320 → 690×480)
+[node name="Panel" type="PanelContainer" parent="ConnectHUD/Overlay" unique_id=501948201]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -345.0
+offset_top = -260.0
+offset_right = 345.0
+offset_bottom = 260.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+mouse_filter = 0
+
+[node name="VBox" type="VBoxContainer" parent="ConnectHUD/Overlay/Panel" unique_id=601948201]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 24
+
+; ── Title ──────────────────────────────────────────────────────────────────
+[node name="Title" type="Label" parent="ConnectHUD/Overlay/Panel/VBox" unique_id=701948201]
+text = "SERVER CONNECTION"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(0.75, 0.88, 1.0, 1.0)
+
+; ── Divider ────────────────────────────────────────────────────────────────
+[node name="Divider" type="HSeparator" parent="ConnectHUD/Overlay/Panel/VBox" unique_id=702948201]
+theme_override_colors/color = Color(0.25, 0.5, 1.0, 0.3)
+theme_override_constants/separation = 4
+
+; ── IP row ─────────────────────────────────────────────────────────────────
+[node name="IPRow" type="HBoxContainer" parent="ConnectHUD/Overlay/Panel/VBox" unique_id=801948201]
+theme_override_constants/separation = 18
+
+[node name="IPLabel" type="Label" parent="ConnectHUD/Overlay/Panel/VBox/IPRow" unique_id=811948201]
+custom_minimum_size = Vector2(110, 0)
+text = "IP"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.45, 0.72, 1.0, 1.0)
+
+[node name="IPField" type="LineEdit" parent="ConnectHUD/Overlay/Panel/VBox/IPRow" unique_id=821948201]
+size_flags_horizontal = 3
+placeholder_text = "192.168.1.1"
+text = "192.168.1.1"
+alignment = 1
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.9, 0.95, 1.0, 1.0)
+theme_override_colors/placeholder_color = Color(0.35, 0.45, 0.65, 1.0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_field")
+theme_override_styles/focus = SubResource("StyleBoxFlat_field_focus")
+virtual_keyboard_enabled = true
+virtual_keyboard_type = 1
+
+; ── Port row ───────────────────────────────────────────────────────────────
+[node name="PortRow" type="HBoxContainer" parent="ConnectHUD/Overlay/Panel/VBox" unique_id=901948201]
+theme_override_constants/separation = 18
+
+[node name="PortLabel" type="Label" parent="ConnectHUD/Overlay/Panel/VBox/PortRow" unique_id=911948201]
+custom_minimum_size = Vector2(110, 0)
+text = "PORT"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.45, 0.72, 1.0, 1.0)
+
+[node name="PortField" type="LineEdit" parent="ConnectHUD/Overlay/Panel/VBox/PortRow" unique_id=921948201]
+size_flags_horizontal = 3
+placeholder_text = "65432"
+text = "65432"
+alignment = 1
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.9, 0.95, 1.0, 1.0)
+theme_override_colors/placeholder_color = Color(0.35, 0.45, 0.65, 1.0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_field")
+theme_override_styles/focus = SubResource("StyleBoxFlat_field_focus")
+virtual_keyboard_enabled = true
+virtual_keyboard_type = 1
+
+; ── Status label ───────────────────────────────────────────────────────────
+[node name="StatusLabel" type="Label" parent="ConnectHUD/Overlay/Panel/VBox" unique_id=931948201]
+custom_minimum_size = Vector2(0, 42)
+text = ""
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1.0, 0.4, 0.4, 1.0)
+autowrap_mode = 2
+
+; ── Action button (Connect / Disconnect) — full-width pill ─────────────────
+[node name="ActionBtn" type="Button" parent="ConnectHUD/Overlay/Panel/VBox" unique_id=941948201]
+text = "CONNECT"
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 80)
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(1.0, 1.0, 1.0, 1.0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_connect")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_connect_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_connect_pressed")
+
+; ── Gear / close toggle button — floating bottom-centre pill ───────────────
+[node name="ToggleBtn" type="Button" parent="ConnectHUD" unique_id=951948201]
+anchors_preset = 6
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -96.0
+offset_right = 60.0
+offset_bottom = -22.0
+text = "o"
+theme_override_font_sizes/font_size = 38
+theme_override_colors/font_color = Color(0.55, 0.78, 1.0, 1.0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_toggle")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_toggle")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_toggle")
+
+; ── Host status pill (always visible, top-centre) ────────────────────────────
+[node name="HostLabel" type="Label" parent="ConnectHUD" unique_id=961948201]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -240.0
+offset_top = 16.0
+offset_right = 240.0
+offset_bottom = 62.0
+text = "Not connected"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.45, 0.52, 0.68, 1.0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_host_pill")
+
+; ── Signal wiring ─────────────────────────────────────────────────────────────
 
 [connection signal="sendInput" from="." to="Client" method="_on_joystick_hud_send_input"]
