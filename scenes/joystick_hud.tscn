@@ -153,6 +153,10 @@ corner_radius_top_left = 16
 corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
+content_margin_left = 18
+content_margin_right = 18
+content_margin_top = 14
+content_margin_bottom = 14
 shadow_color = Color(0.1, 0.3, 0.8, 0.3)
 shadow_size = 10
 
@@ -361,50 +365,56 @@ anchor_bottom = 1.0
 color = Color(0.02, 0.04, 0.10, 0.72)
 mouse_filter = 0
 
+; Scrollable safe area above the virtual keyboard
+[node name="KeyboardScroll" type="ScrollContainer" parent="ConnectHUD/Overlay" unique_id=451948201]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 1
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+
+[node name="CenterBox" type="CenterContainer" parent="ConnectHUD/Overlay/KeyboardScroll" unique_id=461948201]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 1
+
 ; Centred panel container  (1.5× original 460×320 → 690×480)
-[node name="Panel" type="PanelContainer" parent="ConnectHUD/Overlay" unique_id=501948201]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -345.0
-offset_top = -260.0
-offset_right = 345.0
-offset_bottom = 260.0
+[node name="Panel" type="PanelContainer" parent="ConnectHUD/Overlay/KeyboardScroll/CenterBox" unique_id=501948201]
+custom_minimum_size = Vector2(690, 0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 mouse_filter = 0
 
-[node name="VBox" type="VBoxContainer" parent="ConnectHUD/Overlay/Panel" unique_id=601948201]
+[node name="VBox" type="VBoxContainer" parent="ConnectHUD/Overlay/KeyboardScroll/CenterBox/Panel" unique_id=601948201]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 theme_override_constants/separation = 24
 
 ; ── Title ──────────────────────────────────────────────────────────────────
-[node name="Title" type="Label" parent="ConnectHUD/Overlay/Panel/VBox" unique_id=701948201]
+[node name="Title" type="Label" parent="ConnectHUD/Overlay/KeyboardScroll/CenterBox/Panel/VBox" unique_id=701948201]
 text = "SERVER CONNECTION"
 horizontal_alignment = 1
 theme_override_font_sizes/font_size = 36
 theme_override_colors/font_color = Color(0.75, 0.88, 1.0, 1.0)
 
 ; ── Divider ────────────────────────────────────────────────────────────────
-[node name="Divider" type="HSeparator" parent="ConnectHUD/Overlay/Panel/VBox" unique_id=702948201]
+[node name="Divider" type="HSeparator" parent="ConnectHUD/Overlay/KeyboardScroll/CenterBox/Panel/VBox" unique_id=702948201]
 theme_override_colors/color = Color(0.25, 0.5, 1.0, 0.3)
 theme_override_constants/separation = 4
 
 ; ── IP row ─────────────────────────────────────────────────────────────────
-[node name="IPRow" type="HBoxContainer" parent="ConnectHUD/Overlay/Panel/VBox" unique_id=801948201]
+[node name="IPRow" type="HBoxContainer" parent="ConnectHUD/Overlay/KeyboardScroll/CenterBox/Panel/VBox" unique_id=801948201]
 theme_override_constants/separation = 18
 
-[node name="IPLabel" type="Label" parent="ConnectHUD/Overlay/Panel/VBox/IPRow" unique_id=811948201]
+[node name="IPLabel" type="Label" parent="ConnectHUD/Overlay/KeyboardScroll/CenterBox/Panel/VBox/IPRow" unique_id=811948201]
 custom_minimum_size = Vector2(110, 0)
 text = "IP"
 vertical_alignment = 1
 theme_override_font_sizes/font_size = 30
 theme_override_colors/font_color = Color(0.45, 0.72, 1.0, 1.0)
 
-[node name="IPField" type="LineEdit" parent="ConnectHUD/Overlay/Panel/VBox/IPRow" unique_id=821948201]
+[node name="IPField" type="LineEdit" parent="ConnectHUD/Overlay/KeyboardScroll/CenterBox/Panel/VBox/IPRow" unique_id=821948201]
 size_flags_horizontal = 3
 placeholder_text = "192.168.1.1"
 text = "192.168.1.1"
@@ -415,20 +425,20 @@ theme_override_colors/placeholder_color = Color(0.35, 0.45, 0.65, 1.0)
 theme_override_styles/normal = SubResource("StyleBoxFlat_field")
 theme_override_styles/focus = SubResource("StyleBoxFlat_field_focus")
 virtual_keyboard_enabled = true
-virtual_keyboard_type = 1
+virtual_keyboard_type = 0
 
 ; ── Port row ───────────────────────────────────────────────────────────────
-[node name="PortRow" type="HBoxContainer" parent="ConnectHUD/Overlay/Panel/VBox" unique_id=901948201]
+[node name="PortRow" type="HBoxContainer" parent="ConnectHUD/Overlay/KeyboardScroll/CenterBox/Panel/VBox" unique_id=901948201]
 theme_override_constants/separation = 18
 
-[node name="PortLabel" type="Label" parent="ConnectHUD/Overlay/Panel/VBox/PortRow" unique_id=911948201]
+[node name="PortLabel" type="Label" parent="ConnectHUD/Overlay/KeyboardScroll/CenterBox/Panel/VBox/PortRow" unique_id=911948201]
 custom_minimum_size = Vector2(110, 0)
 text = "PORT"
 vertical_alignment = 1
 theme_override_font_sizes/font_size = 30
 theme_override_colors/font_color = Color(0.45, 0.72, 1.0, 1.0)
 
-[node name="PortField" type="LineEdit" parent="ConnectHUD/Overlay/Panel/VBox/PortRow" unique_id=921948201]
+[node name="PortField" type="LineEdit" parent="ConnectHUD/Overlay/KeyboardScroll/CenterBox/Panel/VBox/PortRow" unique_id=921948201]
 size_flags_horizontal = 3
 placeholder_text = "65432"
 text = "65432"
@@ -439,10 +449,10 @@ theme_override_colors/placeholder_color = Color(0.35, 0.45, 0.65, 1.0)
 theme_override_styles/normal = SubResource("StyleBoxFlat_field")
 theme_override_styles/focus = SubResource("StyleBoxFlat_field_focus")
 virtual_keyboard_enabled = true
-virtual_keyboard_type = 1
+virtual_keyboard_type = 2
 
 ; ── Status label ───────────────────────────────────────────────────────────
-[node name="StatusLabel" type="Label" parent="ConnectHUD/Overlay/Panel/VBox" unique_id=931948201]
+[node name="StatusLabel" type="Label" parent="ConnectHUD/Overlay/KeyboardScroll/CenterBox/Panel/VBox" unique_id=931948201]
 custom_minimum_size = Vector2(0, 42)
 text = ""
 horizontal_alignment = 1
@@ -451,7 +461,7 @@ theme_override_colors/font_color = Color(1.0, 0.4, 0.4, 1.0)
 autowrap_mode = 2
 
 ; ── Action button (Connect / Disconnect) — full-width pill ─────────────────
-[node name="ActionBtn" type="Button" parent="ConnectHUD/Overlay/Panel/VBox" unique_id=941948201]
+[node name="ActionBtn" type="Button" parent="ConnectHUD/Overlay/KeyboardScroll/CenterBox/Panel/VBox" unique_id=941948201]
 text = "CONNECT"
 size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 80)
@@ -472,9 +482,12 @@ offset_left = -60.0
 offset_top = -96.0
 offset_right = 60.0
 offset_bottom = -22.0
-text = "o"
-theme_override_font_sizes/font_size = 38
-theme_override_colors/font_color = Color(0.55, 0.78, 1.0, 1.0)
+text = ""
+icon_alignment = 1
+expand_icon = true
+theme_override_colors/icon_normal_color = Color(0.55, 0.78, 1.0, 1.0)
+theme_override_colors/icon_hover_color = Color(0.8, 0.92, 1.0, 1.0)
+theme_override_colors/icon_pressed_color = Color(0.4, 0.65, 0.95, 1.0)
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_toggle")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_toggle")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_toggle")

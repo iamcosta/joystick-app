@@ -10,9 +10,9 @@ config_version=5
 
 [application]
 
-config/name="Joystick"
+config/name="Joystick (4.7)"
 run/main_scene="uid://cttqfdxyu705e"
-config/features=PackedStringArray("4.7", "Mobile")
+config/features=PackedStringArray("4.8", "Mobile")
 boot_splash/bg_color=Color(0.05882353, 0.078431375, 0.09803922, 1)
 config/icon="res://icon.svg"
 
